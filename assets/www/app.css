@@ -1,0 +1,748 @@
+/* =========================================================
+   App mode — the page IS the app, the presentation frame is gone.
+   Loaded only by the APK shell (assets/www/index.html adds .is-app).
+   ========================================================= */
+
+html,
+body.is-app {
+  height: 100%;
+  overflow: hidden;
+  background: #04060f;
+  overscroll-behavior: none;
+}
+
+body.is-app {
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+
+body.is-app input,
+body.is-app textarea {
+  -webkit-user-select: text;
+  user-select: text;
+}
+
+/* presentation chrome */
+body.is-app .backdrop,
+body.is-app .topbar,
+body.is-app .intro,
+body.is-app .notes,
+body.is-app .device-caption,
+body.is-app .spec {
+  display: none !important;
+}
+
+body.is-app .stage {
+  display: block;
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  padding: 0;
+}
+
+body.is-app .device-col {
+  display: block;
+}
+
+body.is-app .device-wrap {
+  position: fixed;
+  inset: 0;
+  width: auto !important;
+  height: auto !important;
+  transform: none !important;
+}
+
+body.is-app .device {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border-radius: 0;
+  background: #04060f;
+  box-shadow: none;
+  transform: none !important;
+}
+
+body.is-app .device::after {
+  display: none;
+}
+
+body.is-app .screen {
+  width: 100%;
+  height: 100%;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+/* the OS draws the real status bar / gesture bar */
+body.is-app .statusbar,
+body.is-app .island,
+body.is-app .home-indicator {
+  display: none;
+}
+
+/* ---------------- safe area ---------------- */
+
+body.is-app .view {
+  padding: calc(18px + var(--safe-top, 0px)) 18px calc(96px + var(--safe-bottom, 0px));
+}
+
+body.is-app .view--overlay {
+  padding: 0;
+}
+
+/* the quiz screen is light: let it run under the status bar, and ask the
+   shell to switch the bar icons to dark (index.html -> #quizBack -> setView) */
+body.is-app .quiz {
+  top: 0;
+  bottom: var(--safe-bottom, 0px);
+}
+
+body.is-app .quiz-nav {
+  margin-top: 0;
+  padding: var(--safe-top, 0px) 16px 0;
+  height: calc(54px + var(--safe-top, 0px));
+}
+
+body.is-app .top-fade {
+  top: 0;
+  height: calc(44px + var(--safe-top, 0px));
+}
+
+body.is-app .bottom-fade {
+  height: calc(112px + var(--safe-bottom, 0px));
+}
+
+body.is-app .tabbar {
+  bottom: calc(10px + var(--safe-bottom, 0px));
+}
+
+body.is-app .answer {
+  bottom: calc(14px + var(--safe-bottom, 0px));
+}
+
+body.is-app .toast {
+  bottom: calc(86px + var(--safe-bottom, 0px));
+}
+
+body.is-app .demo-off {
+  bottom: calc(24px + var(--safe-bottom, 0px));
+}
+
+/* the ball lives above every view, and never under the tab bar */
+body.is-app .float-layer {
+  z-index: 7;
+}
+
+/* keyboard-safe input rows */
+body.is-app .field input,
+body.is-app .field textarea {
+  font-size: 13px;
+}
+
+/* =========================================================
+   Responsive layout
+   1) phone portrait          : 单列 + 底部标签栏（基础样式）
+   2) tablet / large windows  : 内容居中限宽 + 横排 hero（≥600px 且 ≥561px 高）
+   3) phone landscape         : 左侧导航轨 + 紧凑 hero + 右侧答案面板（高 ≤560px）
+   ========================================================= */
+
+/* ---------------- 1. tablet & large windows ---------------- */
+
+@media (min-width: 600px) and (min-height: 561px) {
+  body.is-app .view {
+    max-width: 760px;
+    margin: 0 auto;
+    padding: calc(26px + var(--safe-top, 0px)) 26px calc(104px + var(--safe-bottom, 0px));
+  }
+
+  body.is-app .view--overlay {
+    max-width: none;
+    padding: 0;
+  }
+
+  body.is-app .tabbar {
+    left: 50%;
+    right: auto;
+    width: min(520px, calc(100% - 32px));
+    transform: translateX(-50%);
+    bottom: calc(14px + var(--safe-bottom, 0px));
+    height: 66px;
+    border-radius: 26px;
+  }
+
+  body.is-app .view-head {
+    margin-bottom: 18px;
+  }
+
+  body.is-app .view-head h2 {
+    font-size: 26px;
+  }
+
+  body.is-app .view-head p {
+    font-size: 12.5px;
+  }
+
+  /* hero 横排：球在左，文案与按钮在右 */
+  body.is-app .hero {
+    display: grid;
+    grid-template-columns: 132px minmax(0, 1fr);
+    grid-template-areas:
+      "top top"
+      "orb title"
+      "orb sub"
+      "orb perms"
+      "orb btn";
+    column-gap: 22px;
+    row-gap: 2px;
+    align-items: center;
+    padding: 20px 22px;
+    border-radius: 28px;
+    text-align: left;
+  }
+
+  body.is-app .hero-top {
+    grid-area: top;
+  }
+
+  body.is-app .hero .orb-wrap {
+    grid-area: orb;
+    height: 130px;
+    margin: 0;
+  }
+
+  body.is-app .hero .orb {
+    width: 104px;
+    height: 104px;
+  }
+
+  body.is-app .hero-title {
+    grid-area: title;
+    font-size: 24px;
+    text-align: left;
+  }
+
+  body.is-app .hero-sub {
+    grid-area: sub;
+    margin-top: 2px;
+    font-size: 12.5px;
+    text-align: left;
+  }
+
+  body.is-app .hero .perm-row {
+    grid-area: perms;
+    justify-content: flex-start;
+  }
+
+  body.is-app .hero .btn {
+    grid-area: btn;
+    margin-top: 12px;
+  }
+
+  body.is-app .quick {
+    gap: 12px;
+    margin-top: 14px;
+  }
+
+  body.is-app .tile {
+    height: 96px;
+    padding: 13px;
+  }
+
+  body.is-app .toast {
+    bottom: calc(100px + var(--safe-bottom, 0px));
+  }
+
+  /* 答案面板：居中限宽，不再贴着整块屏 */
+  body.is-app .answer {
+    left: 50%;
+    right: auto;
+    width: min(560px, calc(100% - 40px));
+    bottom: calc(18px + var(--safe-bottom, 0px));
+    transform: translate(-50%, calc(100% + 24px));
+  }
+
+  body.is-app .answer.is-open {
+    transform: translate(-50%, 0);
+  }
+
+  /* 题目页正文限宽，避免平板上行长过夸张 */
+  body.is-app .quiz-nav,
+  body.is-app .quiz-progress,
+  body.is-app .quiz-body {
+    width: min(720px, calc(100% - 44px));
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  body.is-app .quiz-nav {
+    padding-left: 0;
+    padding-right: 0;
+  }
+
+  body.is-app .quiz-body {
+    padding-left: 0;
+    padding-right: 0;
+  }
+
+  body.is-app .answer-card {
+    max-width: 560px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  body.is-app .demo-off {
+    left: 50%;
+    right: auto;
+    width: min(460px, calc(100% - 48px));
+    transform: translateX(-50%);
+  }
+}
+
+@media (min-width: 1100px) and (min-height: 561px) {
+  body.is-app .view {
+    max-width: 860px;
+  }
+}
+
+/* ---------------- 2. phone landscape / short windows ---------------- */
+
+@media (orientation: landscape) and (max-height: 560px) {
+  /* 底部标签栏 → 左侧导航轨 */
+  body.is-app .tabbar {
+    left: calc(10px + var(--safe-left, 0px));
+    right: auto;
+    top: calc(10px + var(--safe-top, 0px));
+    bottom: calc(10px + var(--safe-bottom, 0px));
+    width: 66px;
+    height: auto;
+    grid-template-columns: 1fr;
+    grid-template-rows: repeat(4, 1fr);
+    padding: 5px;
+    border-radius: 24px;
+    transform: none;
+  }
+
+  body.is-app .tab {
+    border-radius: 16px;
+    font-size: 10px;
+    gap: 4px;
+  }
+
+  body.is-app .tab.is-active::before {
+    inset: 1px 2px;
+    border-radius: 14px;
+  }
+
+  body.is-app .view {
+    max-width: none;
+    margin: 0;
+    padding: calc(14px + var(--safe-top, 0px)) calc(18px + var(--safe-right, 0px))
+      calc(18px + var(--safe-bottom, 0px)) calc(90px + var(--safe-left, 0px));
+  }
+
+  body.is-app .view--overlay {
+    padding: 0;
+  }
+
+  body.is-app .top-fade {
+    height: calc(26px + var(--safe-top, 0px));
+  }
+
+  body.is-app .bottom-fade {
+    display: none;
+  }
+
+  body.is-app .view-head {
+    margin-bottom: 10px;
+  }
+
+  body.is-app .view-head h2 {
+    font-size: 20px;
+  }
+
+  body.is-app .view-head p {
+    font-size: 11px;
+  }
+
+  /* 紧凑 hero：球 68px，文案两行 */
+  body.is-app .hero {
+    display: grid;
+    grid-template-columns: 88px minmax(0, 1fr);
+    grid-template-areas:
+      "top top"
+      "orb title"
+      "orb sub"
+      "orb perms"
+      "orb btn";
+    column-gap: 14px;
+    row-gap: 1px;
+    align-items: center;
+    padding: 11px 14px 12px;
+    border-radius: 24px;
+    text-align: left;
+  }
+
+  body.is-app .hero-top {
+    grid-area: top;
+  }
+
+  body.is-app .hero .orb-wrap {
+    grid-area: orb;
+    height: 84px;
+    margin: 0;
+  }
+
+  body.is-app .hero .orb {
+    width: 68px;
+    height: 68px;
+  }
+
+  body.is-app .hero .orb .i {
+    width: 24px;
+    height: 24px;
+  }
+
+  body.is-app .hero .orb-ring,
+  body.is-app .hero .orb-shadow {
+    display: none;
+  }
+
+  body.is-app .hero-title {
+    grid-area: title;
+    font-size: 17px;
+    text-align: left;
+  }
+
+  body.is-app .hero-sub {
+    grid-area: sub;
+    margin-top: 1px;
+    font-size: 11px;
+    text-align: left;
+  }
+
+  body.is-app .hero .perm-row {
+    grid-area: perms;
+    justify-content: flex-start;
+    margin-top: 4px;
+  }
+
+  body.is-app .hero .btn {
+    grid-area: btn;
+    margin-top: 7px;
+    height: 36px;
+    font-size: 12px;
+  }
+
+  body.is-app .quick {
+    margin-top: 8px;
+    gap: 8px;
+  }
+
+  body.is-app .tile {
+    height: 72px;
+    padding: 9px;
+    border-radius: 18px;
+  }
+
+  body.is-app .tile b {
+    font-size: 12.5px;
+  }
+
+  body.is-app .tile span {
+    font-size: 10px;
+  }
+
+  body.is-app .section-head {
+    margin-top: 12px;
+    margin-bottom: 6px;
+  }
+
+  body.is-app .footnote {
+    margin-top: 8px;
+  }
+
+  body.is-app .toast {
+    bottom: calc(18px + var(--safe-bottom, 0px));
+  }
+
+  /* 答案面板 → 右侧抽屉 */
+  body.is-app .answer {
+    left: auto;
+    right: calc(14px + var(--safe-right, 0px));
+    top: calc(14px + var(--safe-top, 0px));
+    bottom: calc(14px + var(--safe-bottom, 0px));
+    width: min(380px, 46vw);
+    padding: 7px 15px 16px;
+    border-radius: 24px;
+    overflow-y: auto;
+    transform: translateX(calc(100% + 20px));
+  }
+
+  body.is-app .answer.is-open {
+    transform: none;
+  }
+
+  /* 题目页：左右留出导航轨 */
+  body.is-app .quiz-nav,
+  body.is-app .quiz-progress,
+  body.is-app .quiz-body {
+    width: auto;
+    max-width: none;
+    margin-left: calc(78px + var(--safe-left, 0px));
+    margin-right: 18px;
+  }
+
+  body.is-app .quiz-nav {
+    padding-left: 0;
+    padding-right: 0;
+    height: calc(46px + var(--safe-top, 0px));
+  }
+
+  body.is-app .quiz-body {
+    padding: 10px 0 8px;
+  }
+
+  body.is-app .quiz h3 {
+    font-size: 16px;
+    line-height: 1.5;
+  }
+
+  body.is-app .opt {
+    min-height: 38px;
+    padding: 7px 10px;
+  }
+
+  body.is-app .answer-card {
+    display: none;
+  }
+
+  body.is-app .demo-off {
+    left: calc(90px + var(--safe-left, 0px));
+    right: calc(18px + var(--safe-right, 0px));
+    bottom: calc(16px + var(--safe-bottom, 0px));
+  }
+}
+
+/* 宽屏下主按钮不需要撑满整列 */
+@media (min-width: 600px) and (min-height: 561px) {
+  body.is-app .hero .btn {
+    width: min(320px, 100%);
+    justify-self: start;
+  }
+}
+
+@media (orientation: landscape) and (max-height: 560px) {
+  body.is-app .hero .btn {
+    width: min(260px, 100%);
+    justify-self: start;
+    padding: 0 18px;
+  }
+
+  /* 右侧抽屉贴着内容高度，只向上生长 */
+  body.is-app .answer {
+    top: auto;
+    bottom: calc(14px + var(--safe-bottom, 0px));
+    max-height: calc(100% - 28px - var(--safe-top, 0px) - var(--safe-bottom, 0px));
+  }
+}
+
+/* 原生模式下真正的悬浮球在 Service 里，页面里的演示球与引导气泡让位 */
+html.is-native #ball,
+html.is-native #coach {
+  display: none !important;
+}
+
+/* ---------------------------------------------------------
+   Glass without GPU blur
+   有些机型（Black Shark 5 / Adreno + Chrome 150 WebView 实测）
+   会把 backdrop-filter 的「背景副本」算错几何：整页按旧比例又画
+   一遍，出现重影，卡片文字也会错位。
+   App 模式因此改用「静态叠层玻璃」：不模糊，用底色 + 内侧高光 +
+   渐变描边表达质感，顺带省掉一层 GPU 模糊（滚动更省电）。
+   网页原型 styles.css 里的真实模糊不受影响。
+   --------------------------------------------------------- */
+body.is-app .glass,
+body.is-app .glass--light,
+body.is-app .ball,
+body.is-app .toast,
+body.is-app .spec,
+body.is-app .confirm,
+body.is-app .mat-layer,
+body.is-app .top-fade,
+body.is-app .bottom-fade,
+body.is-app .perm.warn .i {
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+}
+
+/* 少了磨砂会显得太透，补一层薄雾把对比度拉回来 */
+body.is-app .glass {
+  background-image:
+    linear-gradient(rgba(7, 11, 23, 0.16), rgba(7, 11, 23, 0.16)),
+    linear-gradient(
+      150deg,
+      rgba(255, 255, 255, var(--g1)) 0%,
+      rgba(255, 255, 255, var(--g2)) 54%,
+      rgba(255, 255, 255, var(--g3)) 100%
+    );
+}
+
+/* 没有模糊后，滚动内容会清晰地穿过标签栏；给标签栏一块更实的底 */
+body.is-app .tabbar {
+  background-color: rgba(6, 9, 18, 0.8);
+  background-image: linear-gradient(
+    165deg,
+    rgba(255, 255, 255, 0.13) 0%,
+    rgba(255, 255, 255, 0.05) 52%,
+    rgba(255, 255, 255, 0.015) 100%
+  );
+}
+
+/* 顶部渐隐同理：内容滚到状态栏下面时要被压住 */
+body.is-app .top-fade {
+  background: linear-gradient(
+    180deg,
+    rgba(4, 6, 15, 0.96) 0%,
+    rgba(4, 6, 15, 0.72) 52%,
+    rgba(4, 6, 15, 0.22) 82%,
+    rgba(4, 6, 15, 0) 100%
+  );
+}
+
+/* 精简后的节奏：标题离内容更近一点，空行不留白 */
+body.is-app .view-head {
+  margin-bottom: 12px;
+}
+
+body.is-app .hero-title {
+  margin-bottom: 2px;
+}
+
+body.is-app .status-card {
+  padding: 11px 13px;
+}
+
+/* ---------------------------------------------------------
+   记录页的真假分界
+   index.html 里的 128 条 / 今天 3 条是设计稿的静态示例，网页原型
+   里当排版参考，App 里一律不出现：CSS 先藏，JS 再用真实数据渲染
+   带 is-live 的节点。这样即使数据为空也不会闪一下假记录。
+   --------------------------------------------------------- */
+body.is-app .view[data-view="history"] details.record,
+body.is-app .view[data-view="history"] .group-label {
+  display: none;
+}
+
+body.is-app .view[data-view="history"] details.record.is-live {
+  display: block;
+}
+
+body.is-app .view[data-view="history"] .group-label.is-live {
+  display: flex;
+}
+
+body.is-app .view[data-view="history"] .stats {
+  visibility: hidden;
+}
+
+/* 首页「最近」也是静态示例：App 里等真实数据渲染，没数据就整段不出现 */
+body.is-app .view[data-view="home"] .section-head,
+body.is-app .view[data-view="home"] .list {
+  display: none;
+}
+
+/* 空态首页：再给 hero 一点体积，上下留白就没那么空 */
+body.is-app .view[data-view="home"].is-loose .hero {
+  padding: 26px 16px 24px;
+}
+
+body.is-app .view[data-view="home"].is-loose .orb-wrap {
+  height: 168px;
+}
+
+body.is-app .view[data-view="home"].is-loose .orb {
+  width: 128px;
+  height: 128px;
+}
+
+body.is-app .view[data-view="home"].is-loose .hero-title {
+  font-size: 21px;
+}
+
+/* ---------------- 空态首页：让 hero 撑满，而不是把内容居中留白 ----------------
+   原先只是把 hero + 磁贴居中，上下仍然空。现在让 hero 吃掉剩余高度，
+   球在卡片里居中、标题与按钮贴底，页面本身就填满了。 */
+
+body.is-app .view[data-view="home"].is-loose .hero {
+  margin-top: 12px;
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+}
+
+body.is-app .view[data-view="home"].is-loose .orb-wrap {
+  flex: 1 1 auto;
+  height: auto;
+  min-height: 168px;
+}
+
+body.is-app .view[data-view="home"].is-loose .hero-title {
+  margin-top: 2px;
+}
+
+body.is-app .view[data-view="home"].is-loose .quick {
+  margin-top: 12px;
+  margin-bottom: 8px;
+}
+
+/* 球贴着标题，多余高度留在球上方，避免球和文字之间出现空洞 */
+body.is-app .view[data-view="home"].is-loose .orb-wrap {
+  place-items: end center;
+  padding-bottom: 2px;
+}
+
+/* 两段式留白：球上方一段、按钮上方一段，内容落在中下部，
+   卡片再高也不会出现某一侧特别空的情况 */
+body.is-app .view[data-view="home"].is-loose .orb-wrap {
+  flex: 0 0 auto;
+  place-items: center;
+  margin-top: auto;
+  margin-bottom: 6px;
+  padding-bottom: 0;
+}
+
+body.is-app .view[data-view="home"].is-loose .hero .btn {
+  margin-top: auto;
+}
+
+/* 空态时让球成为主角：球放大，光环同比放大，卡片才不显得空 */
+body.is-app .view[data-view="home"].is-loose .orb {
+  width: 158px;
+  height: 158px;
+}
+
+body.is-app .view[data-view="home"].is-loose .orb-char {
+  font-size: 62px;
+}
+
+body.is-app .view[data-view="home"].is-loose .orb-ring.r1 {
+  width: 196px;
+  height: 196px;
+}
+
+body.is-app .view[data-view="home"].is-loose .orb-ring.r2 {
+  width: 232px;
+  height: 232px;
+}
+
+/* 键盘弹出时收起标签栏：WebView 被键盘顶矮后，标签栏会浮在半空中 */
+html.kb-open .tabbar {
+  opacity: 0;
+  transform: translateY(14px);
+  pointer-events: none;
+  transition: opacity 0.16s ease, transform 0.16s ease;
+}

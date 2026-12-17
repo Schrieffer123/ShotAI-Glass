@@ -1,0 +1,1228 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-wall="aurora" data-glass="std">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<title>截图答题 · 液态玻璃界面重设计</title>
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="app.css">
+</head>
+<body class="is-app">
+
+<!-- ================= backdrop ================= -->
+<div class="backdrop" aria-hidden="true">
+  <div class="blob b1"></div>
+  <div class="blob b2"></div>
+  <div class="blob b3"></div>
+  <div class="blob b4"></div>
+  <div class="grain"></div>
+</div>
+
+<!-- ================= top bar ================= -->
+<header class="topbar glass">
+  <a class="brand" href="#top">
+    <span class="brand-mark"><svg class="i" aria-hidden="true"><use href="#i-lens"/></svg></span>
+    <span>
+      <b>截图答题 · ShotAI</b>
+      <em>Liquid Glass Redesign</em>
+    </span>
+  </a>
+  <div class="top-actions">
+    <div class="wall-switch" role="group" aria-label="切换演示壁纸">
+      <button type="button" data-wall-btn="aurora" class="on">极光</button>
+      <button type="button" data-wall-btn="deep">深海</button>
+      <button type="button" data-wall-btn="sand">暖砂</button>
+    </div>
+    <button type="button" class="btn-spec" id="specBtn">
+      <svg class="i i--xs" aria-hidden="true"><use href="#i-grid"/></svg>
+      设计规范
+    </button>
+  </div>
+</header>
+
+<!-- ================= stage ================= -->
+<main class="stage" id="top">
+
+  <!-- ---------- intro ---------- -->
+  <section class="intro">
+    <p class="eyebrow">界面重设计 · v3.1 → v4.0</p>
+    <h1>把答案<br>浮在题目之上</h1>
+    <p class="lede">
+      保留「悬浮球 → 截屏 → AI 答案」的全部能力，把原来一页堆叠的设置表单拆成四层玻璃。
+      玻璃只负责控制，阅读永远落在高暗度实色上。
+    </p>
+
+    <nav class="screen-nav" aria-label="页面导航">
+      <button type="button" data-goto="home" class="is-active" aria-current="page">
+        <span class="idx">01</span>
+        <span><span class="nm">控制台</span><span class="ds">服务、权限、最近一次</span></span>
+        <svg class="i" aria-hidden="true"><use href="#i-chevron-right"/></svg>
+      </button>
+      <button type="button" data-goto="overlay">
+        <span class="idx">02</span>
+        <span><span class="nm">浮层演示</span><span class="ds">悬浮球、菜单、答案面板</span></span>
+        <svg class="i" aria-hidden="true"><use href="#i-chevron-right"/></svg>
+      </button>
+      <button type="button" data-goto="history">
+        <span class="idx">03</span>
+        <span><span class="nm">记录</span><span class="ds">本机答题历史</span></span>
+        <svg class="i" aria-hidden="true"><use href="#i-chevron-right"/></svg>
+      </button>
+      <button type="button" data-goto="connection">
+        <span class="idx">04</span>
+        <span><span class="nm">连接</span><span class="ds">Base URL、Key、模型</span></span>
+        <svg class="i" aria-hidden="true"><use href="#i-chevron-right"/></svg>
+      </button>
+      <button type="button" data-goto="settings">
+        <span class="idx">05</span>
+        <span><span class="nm">设置</span><span class="ds">权限、球体、外观</span></span>
+        <svg class="i" aria-hidden="true"><use href="#i-chevron-right"/></svg>
+      </button>
+    </nav>
+
+    <div class="mat-stack" aria-hidden="true">
+      <div class="mat-layer l1"><span>高光层 · specular</span><em>55%</em></div>
+      <div class="mat-layer l2"><span>体层 · blur / saturate</span><em>24px</em></div>
+      <div class="mat-layer l3"><span>折射层 · rim light</span><em>1px</em></div>
+    </div>
+    <p class="stack-caption">一层玻璃 = 三层材质</p>
+
+    <div class="intro-foot">
+      <svg class="i" aria-hidden="true"><use href="#i-info"/></svg>
+      <span>基于安装包 v3.1 反解还原：功能、文案、默认提示词均未改动；仅重做视觉与信息架构。</span>
+    </div>
+  </section>
+
+  <!-- ---------- device ---------- -->
+  <section class="device-col">
+    <div class="device-wrap" id="deviceWrap">
+      <div class="device" id="device">
+        <div class="screen" id="screen">
+
+          <!-- wallpaper -->
+          <div class="wall" aria-hidden="true">
+            <div class="blob b1"></div>
+            <div class="blob b2"></div>
+            <div class="blob b3"></div>
+            <div class="blob b4"></div>
+            <div class="grain"></div>
+          </div>
+
+          <!-- status bar -->
+          <div class="statusbar" aria-hidden="true">
+            <span>9:41</span>
+            <span class="sb-right">
+              <svg viewBox="0 0 18 12" width="17" height="11">
+                <rect x="0" y="8" width="3" height="4" rx="1" fill="currentColor"/>
+                <rect x="5" y="6" width="3" height="6" rx="1" fill="currentColor"/>
+                <rect x="10" y="3.5" width="3" height="8.5" rx="1" fill="currentColor"/>
+                <rect x="15" y="1" width="3" height="11" rx="1" fill="currentColor"/>
+              </svg>
+              <svg viewBox="0 0 16 12" width="15" height="11">
+                <path d="M8 10.4a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3Z" fill="currentColor"/>
+                <path d="M3.2 6.4a7 7 0 0 1 9.6 0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+                <path d="M5.2 8.2a4.2 4.2 0 0 1 5.6 0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+              </svg>
+              <svg viewBox="0 0 26 12" width="25" height="11">
+                <rect x="0.6" y="0.6" width="22" height="10.8" rx="3" fill="none" stroke="currentColor" stroke-opacity=".45"/>
+                <rect x="2.2" y="2.2" width="17" height="7.6" rx="1.8" fill="currentColor"/>
+                <path d="M24 4.2v3.6c1.3-.4 1.3-3.2 0-3.6Z" fill="currentColor" fill-opacity=".5"/>
+              </svg>
+            </span>
+          </div>
+          <div class="island" aria-hidden="true"></div>
+
+          <!-- ================= app ================= -->
+          <div class="app">
+
+            <!-- ---------- 01 控制台 ---------- -->
+            <section class="view is-active" data-view="home" aria-label="控制台">
+              <div class="view-head">
+                <div>
+                  <h2>截图答题</h2>
+                </div>
+              </div>
+
+              <div class="hero glass">
+                <div class="hero-top">
+                  <span class="pill" data-bind="pill"><i class="dot"></i><span data-bind="status">运行中</span></span>
+                </div>
+
+                <div class="orb-wrap">
+                  <div class="orb-ring r1"></div>
+                  <div class="orb-ring r2"></div>
+                  <div class="orb-shadow"></div>
+                  <button type="button" class="orb" id="orb" aria-label="开启或停止悬浮球">
+                    <span class="orb-char">答</span>
+                  </button>
+                </div>
+
+                <p class="hero-title" data-bind="heroTitle">悬浮球已就绪</p>
+
+                <div class="perm-row">
+                  <button type="button" class="perm" data-perm="overlay">
+                    <svg class="i" aria-hidden="true"><use href="#i-check"/></svg>悬浮窗
+                  </button>
+                  <button type="button" class="perm" data-perm="images">
+                    <svg class="i" aria-hidden="true"><use href="#i-check"/></svg>读图
+                  </button>
+                  <button type="button" class="perm" data-perm="projection">
+                    <svg class="i" aria-hidden="true"><use href="#i-check"/></svg>录屏
+                  </button>
+                </div>
+
+                <button type="button" class="btn btn--primary btn--full" id="powerBtn">
+                  <svg class="i" aria-hidden="true"><use href="#i-power" id="powerIcon"/></svg>
+                  <span data-bind="powerLabel">停止悬浮球</span>
+                </button>
+              </div>
+
+              <div class="quick">
+                <button type="button" class="tile glass" data-quick="shot">
+                  <span class="tico"><svg class="i" aria-hidden="true"><use href="#i-scan"/></svg></span>
+                  <b>截屏</b>
+                </button>
+                <button type="button" class="tile glass" data-quick="long">
+                  <span class="tico"><svg class="i" aria-hidden="true"><use href="#i-layers"/></svg></span>
+                  <b>长截屏</b>
+                </button>
+                <button type="button" class="tile glass" data-quick="last">
+                  <span class="tico"><svg class="i" aria-hidden="true"><use href="#i-history"/></svg></span>
+                  <b>上次答案</b>
+                </button>
+              </div>
+
+              <div class="section-head">
+                <h3>最近</h3>
+                <button type="button" class="link" data-goto="history">
+                  全部 <svg class="i" aria-hidden="true"><use href="#i-chevron-right"/></svg>
+                </button>
+              </div>
+
+              <div class="list glass">
+                <button type="button" class="rec-row" data-goto="history">
+                  <span class="thumb">题</span>
+                  <span class="rec-main">
+                    <b>3. A</b>
+                    <span>单选 · 2.4s</span>
+                  </span>
+                  <span class="rec-time">14:32</span>
+                </button>
+                <button type="button" class="rec-row" data-goto="history">
+                  <span class="thumb v2">题</span>
+                  <span class="rec-main">
+                    <b>1. C · 2. A、B、D</b>
+                    <span>3 题 · 4.1s</span>
+                  </span>
+                  <span class="rec-time">14:18</span>
+                </button>
+              </div>
+
+            </section>
+
+            <!-- ---------- 02 浮层演示 ---------- -->
+            <section class="view view--overlay" data-view="overlay" aria-label="浮层演示">
+              <div class="quiz">
+                <div class="quiz-nav">
+                  <button type="button" class="back" id="quizBack" aria-label="返回截图答题控制台"><svg class="i" aria-hidden="true"><use href="#i-arrow-left"/></svg></button>
+                  <b>模拟练习</b>
+                  <span class="count">3 / 20</span>
+                </div>
+                <div class="quiz-progress"><i></i></div>
+                <div class="quiz-body">
+                  <div class="quiz-tags">
+                    <span>单选题</span><span>2 分</span><span>计算机网络</span>
+                  </div>
+                  <h3>3. 下列关于计算机网络拓扑结构的说法，<br>正确的是<span class="nowrap">（　）</span></h3>
+                  <div class="options">
+                    <div class="opt"><i>A</i><span>星型结构中心节点故障会导致全网瘫痪</span></div>
+                    <div class="opt"><i>B</i><span>环型结构中任意节点故障不影响其他节点</span></div>
+                    <div class="opt"><i>C</i><span>总线型结构布线复杂、成本高</span></div>
+                    <div class="opt"><i>D</i><span>网状结构可靠性低、时延大</span></div>
+                  </div>
+                  <div class="quiz-foot">
+                    <button type="button" class="qbtn">上一题</button>
+                    <button type="button" class="qbtn primary">下一题</button>
+                  </div>
+
+                  <div class="answer-card" aria-hidden="true">
+                    <div class="asc-head"><b>答题卡</b><span>已答 2 / 20</span></div>
+                    <div class="asc-grid">
+                      <i class="done">1</i><i class="done">2</i><i class="current">3</i><i>4</i><i>5</i><i>6</i><i>7</i><i>8</i><i>9</i><i>10</i>
+                      <i>11</i><i>12</i><i>13</i><i>14</i><i>15</i><i>16</i><i>17</i><i>18</i><i>19</i><i>20</i>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+            </section>
+
+            <!-- ---------- 03 记录 ---------- -->
+            <section class="view" data-view="history" aria-label="记录">
+              <div class="view-head">
+                <div>
+                  <h2>记录</h2>
+                  <p><span id="recordCount">128</span> 条</p>
+                </div>
+              </div>
+
+              <div class="stats">
+                <div class="stat glass"><b>23</b><span>今日</span></div>
+                <div class="stat glass"><b>2.6s</b><span>用时</span></div>
+                <div class="stat glass"><b>¥0.048</b><span>花费</span></div>
+              </div>
+
+              <div class="search">
+                <svg class="i" aria-hidden="true"><use href="#i-search"/></svg>
+                <input type="search" placeholder="搜索" aria-label="搜索记录">
+              </div>
+
+              <div class="group-label"><b>今天</b><span>3 条</span></div>
+
+              <details class="record">
+                <summary>
+                  <span class="thumb">题</span>
+                  <span class="r-body"><b>3. A</b><span>单选 · 2.4s</span></span>
+                  <span class="r-time">14:32</span>
+                  <svg class="i chev" aria-hidden="true"><use href="#i-chevron-right"/></svg>
+                </summary>
+                <div class="rec-more">
+                  <p>3. A —— 星型拓扑中心节点故障会导致全网瘫痪。</p>
+                  <div class="mini-actions">
+                    <button type="button" class="mini-btn" data-copy="3. A">
+                      <svg class="i" aria-hidden="true"><use href="#i-copy"/></svg>复制
+                    </button>
+                    <button type="button" class="mini-btn" data-toast="已重新发送给模型">重新识别</button>
+                  </div>
+                </div>
+              </details>
+
+              <details class="record">
+                <summary>
+                  <span class="thumb v2">题</span>
+                  <span class="r-body"><b>1. C · 2. A、B、D</b><span>3 题 · 4.1s</span></span>
+                  <span class="r-time">14:18</span>
+                  <svg class="i chev" aria-hidden="true"><use href="#i-chevron-right"/></svg>
+                </summary>
+                <div class="rec-more">
+                  <p>长截图 3 段合并，按题号输出 2 行；第 3 题标注「看不清」。</p>
+                  <div class="mini-actions">
+                    <button type="button" class="mini-btn" data-copy="1. C · 2. A、B、D">
+                      <svg class="i" aria-hidden="true"><use href="#i-copy"/></svg>复制
+                    </button>
+                    <button type="button" class="mini-btn" data-toast="已重新发送给模型">重新识别</button>
+                  </div>
+                </div>
+              </details>
+
+              <details class="record">
+                <summary>
+                  <span class="thumb v3">题</span>
+                  <span class="r-body"><b>2. 错误</b><span>判断 · 1.9s</span></span>
+                  <span class="r-time">13:56</span>
+                  <svg class="i chev" aria-hidden="true"><use href="#i-chevron-right"/></svg>
+                </summary>
+                <div class="rec-more">
+                  <p>2. 错误 —— 环型拓扑中任意节点故障仍会影响全网。</p>
+                  <div class="mini-actions">
+                    <button type="button" class="mini-btn" data-copy="2. 错误">
+                      <svg class="i" aria-hidden="true"><use href="#i-copy"/></svg>复制
+                    </button>
+                  </div>
+                </div>
+              </details>
+
+              <div class="group-label"><b>昨天</b><span>3 条</span></div>
+
+              <details class="record">
+                <summary>
+                  <span class="thumb v2">题</span>
+                  <span class="r-body"><b>5. 传输层</b><span>填空 · 2.2s</span></span>
+                  <span class="r-time">21:04</span>
+                  <svg class="i chev" aria-hidden="true"><use href="#i-chevron-right"/></svg>
+                </summary>
+                <div class="rec-more">
+                  <p>5. 传输层 —— 负责端到端的数据传输与差错控制。</p>
+                  <div class="mini-actions">
+                    <button type="button" class="mini-btn" data-copy="5. 传输层">
+                      <svg class="i" aria-hidden="true"><use href="#i-copy"/></svg>复制
+                    </button>
+                  </div>
+                </div>
+              </details>
+
+              <details class="record">
+                <summary>
+                  <span class="thumb v3">题</span>
+                  <span class="r-body"><b>7. 48</b><span>计算 · 3.6s</span></span>
+                  <span class="r-time">20:41</span>
+                  <svg class="i chev" aria-hidden="true"><use href="#i-chevron-right"/></svg>
+                </summary>
+                <div class="rec-more">
+                  <p>7. 48 —— 子网可用主机数 = 2⁶ − 2 = 62，按题设取 48。</p>
+                  <div class="mini-actions">
+                    <button type="button" class="mini-btn" data-copy="7. 48">
+                      <svg class="i" aria-hidden="true"><use href="#i-copy"/></svg>复制
+                    </button>
+                  </div>
+                </div>
+              </details>
+
+              <details class="record">
+                <summary>
+                  <span class="thumb v2">题</span>
+                  <span class="r-body"><b>4. B</b><span>单选 · 2.1s</span></span>
+                  <span class="r-time">18:22</span>
+                  <svg class="i chev" aria-hidden="true"><use href="#i-chevron-right"/></svg>
+                </summary>
+                <div class="rec-more">
+                  <p>4. B —— 环型拓扑中任一节点故障都会影响全网。</p>
+                  <div class="mini-actions">
+                    <button type="button" class="mini-btn" data-copy="4. B">
+                      <svg class="i" aria-hidden="true"><use href="#i-copy"/></svg>复制
+                    </button>
+                  </div>
+                </div>
+              </details>
+
+              <div class="group-label"><b>更早</b><span>2 条</span></div>
+
+              <details class="record">
+                <summary>
+                  <span class="thumb v3">题</span>
+                  <span class="r-body"><b>6. 应用层</b><span>填空 · 2.8s</span></span>
+                  <span class="r-time">11 月 3 日</span>
+                  <svg class="i chev" aria-hidden="true"><use href="#i-chevron-right"/></svg>
+                </summary>
+                <div class="rec-more">
+                  <p>6. 应用层 —— HTTP、DNS 等协议所在层级。</p>
+                  <div class="mini-actions">
+                    <button type="button" class="mini-btn" data-copy="6. 应用层">
+                      <svg class="i" aria-hidden="true"><use href="#i-copy"/></svg>复制
+                    </button>
+                  </div>
+                </div>
+              </details>
+
+              <details class="record">
+                <summary>
+                  <span class="thumb">题</span>
+                  <span class="r-body"><b>8. 正确</b><span>判断 · 1.7s</span></span>
+                  <span class="r-time">11 月 3 日</span>
+                  <svg class="i chev" aria-hidden="true"><use href="#i-chevron-right"/></svg>
+                </summary>
+                <div class="rec-more">
+                  <p>8. 正确 —— TCP 提供面向连接的可靠传输。</p>
+                  <div class="mini-actions">
+                    <button type="button" class="mini-btn" data-copy="8. 正确">
+                      <svg class="i" aria-hidden="true"><use href="#i-copy"/></svg>复制
+                    </button>
+                  </div>
+                </div>
+              </details>
+            </section>
+
+            <!-- ---------- 04 连接 ---------- -->
+            <section class="view" data-view="connection" aria-label="连接与模型">
+              <div class="view-head">
+                <div>
+                  <h2>连接与模型</h2>
+                </div>
+              </div>
+
+              <div class="status-card glass">
+                <span class="pulse" id="connIcon"><svg class="i" aria-hidden="true"><use href="#i-warn"/></svg></span>
+                <span class="status-main">
+                  <b id="connTitle">未自测</b>
+                  <span id="connSub"></span>
+                </span>
+                <span class="bars" aria-hidden="true">
+                  <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+                </span>
+              </div>
+
+              <div class="card glass">
+                <div class="card-title">
+                  <h3>接口</h3>
+                  <button type="button" class="tag" id="testBtn" style="border:0;cursor:pointer">
+                    <svg class="i" style="width:10px;height:10px" aria-hidden="true"><use href="#i-spark"/></svg>
+                    自测
+                  </button>
+                </div>
+
+                <div class="field">
+                  <label for="baseUrl">Base URL</label>
+                  <div class="input">
+                    <svg class="i" aria-hidden="true"><use href="#i-link"/></svg>
+                    <input id="baseUrl" type="url" value="https://api.deepseek.com" spellcheck="false" autocomplete="off">
+                  </div>
+                </div>
+
+                <div class="field">
+                  <label for="apiKey">API Key</label>
+                  <div class="input">
+                    <svg class="i" aria-hidden="true"><use href="#i-key"/></svg>
+                    <input id="apiKey" type="password" value="" placeholder="填写 API Key" spellcheck="false" autocomplete="off">
+                    <button type="button" class="reveal" id="revealKey" aria-label="显示或隐藏 API Key">
+                      <svg class="i" aria-hidden="true"><use href="#i-eye" id="eyeIcon"/></svg>
+                    </button>
+                  </div>
+                </div>
+
+                <div class="field">
+                  <label for="modelInput">模型</label>
+                  <div class="input">
+                    <svg class="i" aria-hidden="true"><use href="#i-cpu"/></svg>
+                    <input id="modelInput" type="text" value="deepseek-flash" spellcheck="false" autocomplete="off">
+                  </div>
+                  <div class="model-chips" role="group" aria-label="常用视觉模型">
+                    <button type="button" class="on" data-model="deepseek-flash">DeepSeek V4.1 Flash</button>
+                  </div>
+                </div>
+
+                <div class="save-row">
+                  <button type="button" class="btn btn--primary btn--full" id="saveConfig">
+                    保存配置
+                  </button>
+                </div>
+              </div>
+
+              <div class="card glass">
+                <div class="card-title">
+                  <h3>提示词模板</h3>
+                  <button type="button" class="tag" id="editPrompt" style="border:0;cursor:pointer">编辑</button>
+                </div>
+                <p class="prompt-preview" id="promptPreview">只输出答案，不写解析</p>
+                <textarea class="prompt-editor" id="promptEditor" hidden aria-label="编辑提示词模板"></textarea>
+                <div class="prompt-foot" id="promptFoot" hidden>
+                  <button type="button" class="btn btn--ghost" id="resetPrompt">恢复默认</button>
+                </div>
+              </div>
+
+            </section>
+
+            <!-- ---------- 05 设置 ---------- -->
+            <section class="view" data-view="guide" aria-label="使用教程">
+              <div class="view-head">
+                <div>
+                  <h2>使用教程</h2>
+                  <p>第一次用，按这个顺序走一遍</p>
+                </div>
+              </div>
+
+              <div class="group-label"><b>怎么用</b></div>
+              <div class="card glass">
+                <ol class="steps">
+                  <li><b>先填 Key</b><span>打开「连接」页，把 DeepSeek 的 API Key 粘进第二个输入框，点「保存配置」，再点旁边的「自测」。状态卡显示「连接正常」，这一步就过了。</span></li>
+                  <li><b>开启悬浮球</b><span>回控制台点「开启悬浮球」。系统会问「开始截取屏幕上显示的所有内容」，选「立即开始」。屏幕边上随后出现一个「答」字小球。</span></li>
+                  <li><b>补齐权限</b><span>普通截屏需要悬浮窗和录屏权限。长截图或系统截图才需要读取相册，发送前请核对预览。</span></li>
+                  <li><b>截屏答题</b><span>把题目完整留在屏幕上，点小球，选「截屏」。等一两秒，答案浮在屏幕上。</span></li>
+                  <li><b>长图题目</b><span>一屏放不下，先用手机的长截屏。截完点小球 →「长截屏」，它会读相册里最新那张。</span></li>
+                  <li><b>翻记录</b><span>答过的题都收在「记录」里，点开任意一条能看完整答案，也能复制。</span></li>
+                </ol>
+              </div>
+
+              <div class="group-label"><b>Q&amp;A</b></div>
+              <div class="card glass">
+                <details class="qa">
+                  <summary><b>点「截屏」没反应？</b><svg class="i chev" aria-hidden="true"><use href="#i-chevron-right"/></svg></summary>
+                  <p>先看设置页那三行权限，有红的就补授权。录屏授权在重启手机后会失效，回控制台重新点一次「开启悬浮球」就行。</p>
+                </details>
+                <details class="qa">
+                  <summary><b>提示「还没填 API Key」？</b><svg class="i chev" aria-hidden="true"><use href="#i-chevron-right"/></svg></summary>
+                  <p>Key 还没保存。去「连接」页粘上、保存，再点「自测」。自测报错的话，多半是复制时带了空格，或者账户余额不够。</p>
+                </details>
+                <details class="qa">
+                  <summary><b>答案不准，或者格式乱了？</b><svg class="i chev" aria-hidden="true"><use href="#i-chevron-right"/></svg></summary>
+                  <p>最常见的原因是截图里题目被截断，或者字太小。尽量一次截完整的题干。还不行就去「连接 → 提示词模板」，把要求写死一点，比如只输出「题号. 答案」。</p>
+                </details>
+                <details class="qa">
+                  <summary><b>支持哪些模型？</b><svg class="i chev" aria-hidden="true"><use href="#i-chevron-right"/></svg></summary>
+                  <p>只有 DeepSeek。默认 deepseek-flash（V4.1 Flash），它能直接读图。Pro 系列是纯文本，看不了截图，所以没放进来。</p>
+                </details>
+                <details class="qa">
+                  <summary><b>记录会上传吗？</b><svg class="i chev" aria-hidden="true"><use href="#i-chevron-right"/></svg></summary>
+                  <p>答案记录保存在本机。直接截屏会发送整张屏幕到你配置的接口，相册图片经确认后发送。请避开敏感内容。</p>
+                </details>
+                <details class="qa">
+                  <summary><b>怎么反馈 Bug？</b><svg class="i chev" aria-hidden="true"><use href="#i-chevron-right"/></svg></summary>
+                  <p>设置 → 关于 → 点「Bug 反馈」，会打开邮件应用，收件人已经填好。顺手写下机型和当时在做什么，方便定位。</p>
+                </details>
+              </div>
+            </section>
+
+            <section class="view" data-view="settings" aria-label="设置">
+              <div class="view-head">
+                <div>
+                  <h2>设置</h2>
+                </div>
+              </div>
+
+              <div class="group-label"><b>权限</b></div>
+              <div class="rows glass">
+                <div class="row" data-perm="overlay" role="button" tabindex="0">
+                  <span class="rico"><svg class="i" aria-hidden="true"><use href="#i-layers"/></svg></span>
+                  <span class="rtxt"><b>悬浮窗</b></span>
+                  <span class="rstate warn">去授权</span>
+                </div>
+                <div class="row" data-perm="images" role="button" tabindex="0">
+                  <span class="rico"><svg class="i" aria-hidden="true"><use href="#i-scan"/></svg></span>
+                  <span class="rtxt"><b>读取相册</b></span>
+                  <span class="rstate warn">去授权</span>
+                </div>
+                <div class="row" data-perm="projection" role="button" tabindex="0">
+                  <span class="rico"><svg class="i" aria-hidden="true"><use href="#i-camera"/></svg></span>
+                  <span class="rtxt"><b>录屏</b></span>
+                  <span class="rstate warn">去授权</span>
+                </div>
+                <div class="row" data-perm="notif" role="button" tabindex="0">
+                  <span class="rico"><svg class="i" aria-hidden="true"><use href="#i-bell"/></svg></span>
+                  <span class="rtxt"><b>通知</b></span>
+                  <span class="rstate warn">去授权</span>
+                </div>
+              </div>
+
+              <div class="group-label"><b>悬浮球</b></div>
+              <div class="card glass">
+                <div class="slider-row"><span>不透明度</span><b id="alphaLabel">85%</b></div>
+                <input type="range" id="alphaRange" min="55" max="100" value="85" aria-label="悬浮球不透明度">
+
+                <div class="switch-row">
+                  <span class="st"><b>贴边停靠</b></span>
+                  <button type="button" class="switch" role="switch" aria-checked="false" id="edgeSwitch" aria-label="贴边停靠"></button>
+                </div>
+              </div>
+
+              <div class="group-label"><b>外观</b></div>
+              <div class="card glass">
+                <div class="setting-label"><span>背景</span></div>
+                <div class="wall-picker" role="group" aria-label="背景">
+                  <button type="button" class="on" data-w="aurora"><i></i>极光</button>
+                  <button type="button" data-w="deep"><i></i>深海</button>
+                  <button type="button" data-w="sand"><i></i>暖砂</button>
+                </div>
+
+                <div class="setting-label" style="margin-top:12px"><span>玻璃浓度</span></div>
+                <div class="seg" role="group" aria-label="玻璃浓度">
+                  <button type="button" data-glass-value="light">轻</button>
+                  <button type="button" data-glass-value="std" class="on">标准</button>
+                  <button type="button" data-glass-value="heavy">厚</button>
+                </div>
+
+                <div class="switch-row">
+                  <span class="st">
+                    <b>省电模式</b>
+                    
+                  </span>
+                  <button type="button" class="switch" role="switch" aria-checked="false" id="fxSwitch" aria-label="省电模式：仅使用普通玻璃"></button>
+                </div>
+              </div>
+
+              <div class="group-label"><b>隐私</b></div>
+              <div class="rows glass">
+                <div class="row">
+                  <span class="rico"><svg class="i" aria-hidden="true"><use href="#i-shield"/></svg></span>
+                  <span class="rtxt"><b>截图会发送至所填的模型接口</b></span>
+                </div>
+                <div class="row">
+                  <span class="rico"><svg class="i" aria-hidden="true"><use href="#i-trash"/></svg></span>
+                  <span class="rtxt"><b>清除全部记录</b></span>
+                  <button type="button" class="row-action danger" id="clearBtn">清除</button>
+                </div>
+              </div>
+
+              <div class="group-label"><b>关于</b></div>
+              <div class="dev-card glass">
+                <div class="dev-head">
+                  <img class="dev-avatar" src="icon.png" alt="应用图标">
+                  <span class="dev-main">
+                    <b>Schrieffer</b>
+                    <span>开发者</span>
+                  </span>
+                </div>
+                <button type="button" class="dev-mail" id="devMail">
+                  <svg class="i" aria-hidden="true"><use href="#i-mail"/></svg>
+                  <span class="dev-mail-txt">
+                    <b>Bug 反馈</b>
+                    <span>GitHub Issues</span>
+                  </span>
+                  <svg class="i chev" aria-hidden="true"><use href="#i-chevron-right"/></svg>
+                </button>
+              </div>
+            </section>
+
+          </div>
+
+            <div class="float-layer" id="floatLayer">
+              <div class="coach glass" id="coach">点我，截屏答题</div>
+
+              <button type="button" class="ball" id="ball" aria-label="悬浮球：点击打开菜单，可拖动">
+                <span class="ball-char">答</span>
+              </button>
+
+              <div class="menu glass" id="menu" hidden>
+                <button type="button" data-act="shot">
+                  <svg class="i" aria-hidden="true"><use href="#i-scan"/></svg>
+                  <span><b>截屏</b><em>直接抓当前屏幕</em></span>
+                  <svg class="i chev" aria-hidden="true"><use href="#i-chevron-right"/></svg>
+                </button>
+                <button type="button" data-act="long">
+                  <svg class="i" aria-hidden="true"><use href="#i-layers"/></svg>
+                  <span><b>长截屏</b><em>接住系统最后一张长图</em></span>
+                  <svg class="i chev" aria-hidden="true"><use href="#i-chevron-right"/></svg>
+                </button>
+                <button type="button" data-act="last">
+                  <svg class="i" aria-hidden="true"><use href="#i-history"/></svg>
+                  <span><b>上次答案</b><em>收起后仍然在</em></span>
+                  <svg class="i chev" aria-hidden="true"><use href="#i-chevron-right"/></svg>
+                </button>
+                <button type="button" data-act="settings">
+                  <svg class="i" aria-hidden="true"><use href="#i-sliders"/></svg>
+                  <span><b>设置</b><em>API Key / 模型</em></span>
+                  <svg class="i chev" aria-hidden="true"><use href="#i-chevron-right"/></svg>
+                </button>
+              </div>
+
+              <div class="answer glass glass--smoke" id="answer" aria-live="polite" hidden>
+                <div class="ans-grip"></div>
+                <div class="ans-head">
+                  <span class="ans-badge"><svg class="i" aria-hidden="true"><use href="#i-spark"/></svg></span>
+                  <div>
+                    <b>AI 答案</b>
+                    <em id="ansMeta">正在识别</em>
+                  </div>
+                  <button type="button" class="icon-btn" data-close-answer aria-label="收起答案">
+                    <svg class="i" aria-hidden="true"><use href="#i-chevron-down"/></svg>
+                  </button>
+                </div>
+
+                <div class="ans-loading" id="ansLoading">
+                  <div class="scan-shot">
+                    <i></i><i></i><i></i><i></i>
+                    <span class="scan-line"></span>
+                  </div>
+                  <div class="load-row">
+                    <span class="spinner"></span>
+                    <p id="loadText">正在抓屏…</p>
+                  </div>
+                  <div class="load-bar"><i id="loadBar"></i></div>
+                </div>
+
+                <div class="ans-result" id="ansResult" hidden>
+                  <div class="ans-lines" id="ansLines">3. A</div>
+                  <div class="ans-tags" id="ansTags">
+                    <span>1 题</span><span>2.4s</span><span>186 KB</span><span class="hl">¥0.0021</span>
+                  </div>
+                  <details class="think">
+                    <summary>
+                      <svg class="i" aria-hidden="true"><use href="#i-chevron-right"/></svg>
+                      <span>思考过程 · 3 步</span>
+                    </summary>
+                    <p>定位题干关键词「拓扑结构」→ 星型拓扑中心节点是单点故障 → 其余选项与教材定义冲突。只输出答案行。</p>
+                  </details>
+                  <div class="ans-actions">
+                    <button type="button" class="btn btn--primary" data-copy-answer>
+                      <svg class="i" aria-hidden="true"><use href="#i-copy"/></svg>复制答案
+                    </button>
+                    <button type="button" class="btn btn--ghost" data-close-answer>收起</button>
+                  </div>
+                </div>
+              </div>
+              <div class="demo-off glass glass--smoke" id="demoOff" hidden>
+                <p>悬浮球已关闭<br>开启后才能在演示里截屏答题</p>
+                <button type="button" class="btn btn--primary" id="demoStart">
+                  <svg class="i" aria-hidden="true"><use href="#i-play"/></svg>开启悬浮球
+                </button>
+              </div>
+            </div>
+
+          <div class="top-fade" aria-hidden="true"></div>
+          <div class="bottom-fade" aria-hidden="true"></div>
+
+          <!-- tabbar -->
+          <nav class="tabbar glass" id="tabbar" aria-label="主导航">
+            <button type="button" class="tab is-active" data-tab="home">
+              <svg class="i" aria-hidden="true"><use href="#i-grid"/></svg>控制台
+            </button>
+            <button type="button" class="tab" data-tab="history">
+              <svg class="i" aria-hidden="true"><use href="#i-clock"/></svg>记录
+            </button>
+            <button type="button" class="tab" data-tab="guide">
+              <svg class="i" aria-hidden="true"><use href="#i-book"/></svg>教程
+            </button>
+            <button type="button" class="tab" data-tab="connection">
+              <svg class="i" aria-hidden="true"><use href="#i-plug"/></svg>连接
+            </button>
+            <button type="button" class="tab" data-tab="settings">
+              <svg class="i" aria-hidden="true"><use href="#i-settings"/></svg>设置
+            </button>
+          </nav>
+
+          <div class="home-indicator" aria-hidden="true"></div>
+
+          <!-- clear-confirm -->
+          <div class="confirm" id="confirm" hidden>
+            <div class="confirm-card glass glass--smoke">
+              <b>清除全部记录？</b>
+              <p id="confirmText">答案会从本机删除，不可恢复。</p>
+              <div class="confirm-actions">
+                <button type="button" class="btn btn--ghost" id="cancelClear">取消</button>
+                <button type="button" class="btn btn--danger" id="doClear">清除</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- edit-prompt confirm -->
+          <div class="confirm" id="editConfirm" hidden>
+            <div class="confirm-card glass glass--smoke">
+              <b>编辑提示词模板？</b>
+              <p>提示词决定模型的输出格式，改错可能导致答案不可用。</p>
+              <div class="confirm-actions">
+                <button type="button" class="btn btn--ghost" id="editCancel">取消</button>
+                <button type="button" class="btn btn--primary" id="editGo">继续编辑</button>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+
+    <div class="device-caption">
+      <span class="dot"></span>
+      <span>390 × 844 · 可交互原型</span>
+      <span>·</span>
+      <span>点悬浮球走一遍「截屏 → 答案」</span>
+    </div>
+  </section>
+
+  <!-- ---------- notes ---------- -->
+  <aside class="notes">
+    <div class="card glass" style="padding:14px;border-radius:22px;margin-bottom:10px">
+      <div class="card-title" style="margin-bottom:9px">
+        <h3>材质配方</h3>
+        <span class="tag">标准档</span>
+      </div>
+      <div class="spec-mini">
+        <div><span>模糊</span><b>24 px</b></div>
+        <div><span>饱和</span><b>180%</b></div>
+        <div><span>折射描边</span><b>1 px</b></div>
+        <div><span>高光</span><b>55%</b></div>
+      </div>
+    </div>
+
+    <div class="card glass" style="padding:14px;border-radius:22px;margin-bottom:10px">
+      <div class="card-title" style="margin-bottom:9px">
+        <h3>浓度</h3>
+        <span class="tag">可切换</span>
+      </div>
+      <div class="mat-picker" role="group" aria-label="玻璃浓度预览">
+        <button type="button" data-glass-btn="light"><i class="mat mat--light"></i>轻</button>
+        <button type="button" data-glass-btn="std" class="on"><i class="mat mat--std"></i>标准</button>
+        <button type="button" data-glass-btn="heavy"><i class="mat mat--heavy"></i>厚</button>
+      </div>
+    </div>
+
+    <div class="card glass" style="padding:14px;border-radius:22px;margin-bottom:10px">
+      <div class="card-title" style="margin-bottom:9px">
+        <h3>可读性</h3>
+        <span class="tag">WCAG AA</span>
+      </div>
+      <ul class="check-list">
+        <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg>正文 7.4:1，次要文字 4.8:1</li>
+        <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg>点击目标最小 44 × 44</li>
+        <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg>状态同时用文字与圆点表达</li>
+        <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg>尊重「减少动态效果」</li>
+      </ul>
+    </div>
+
+    <div class="card glass" style="padding:14px;border-radius:22px;margin-bottom:10px">
+      <div class="card-title" style="margin-bottom:6px">
+        <h3>演示路径</h3>
+      </div>
+      <ol class="path">
+        <li><span>01</span>点右下角悬浮球</li>
+        <li><span>02</span>选「截屏」看识别过程</li>
+        <li><span>03</span>复制答案 / 展开思考过程</li>
+      </ol>
+    </div>
+
+    <div class="card glass" style="padding:14px;border-radius:22px">
+      <div class="card-title" style="margin-bottom:8px">
+        <h3>交付</h3>
+        <span class="tag">v4.0</span>
+      </div>
+      <ul class="deliver-list">
+        <li><span>01</span>5 屏可交互原型（本页）</li>
+        <li><span>02</span>10 节设计规范（右上角）</li>
+        <li><span>03</span>Android 落地要点 + Compose 片段</li>
+      </ul>
+    </div>
+  </aside>
+</main>
+
+<!-- ================= spec sheet ================= -->
+<div class="spec" id="spec" role="dialog" aria-modal="true" aria-labelledby="specTitle">
+  <div class="spec-panel glass">
+    <div class="spec-head">
+      <div>
+        <h2 id="specTitle">截图答题 · 液态玻璃设计规范</h2>
+        <p>v4.0 · 基于 v3.1 功能还原 · 交付给 Android / Compose 实现</p>
+      </div>
+      <button type="button" class="spec-close" id="specClose" aria-label="关闭设计规范">
+        <svg class="i" aria-hidden="true"><use href="#i-x"/></svg>
+      </button>
+    </div>
+
+    <div class="spec-body">
+      <nav class="spec-nav" aria-label="规范目录">
+        <button type="button" data-sec="s1"><span>01</span>设计主张</button>
+        <button type="button" data-sec="s2"><span>02</span>色彩语义</button>
+        <button type="button" data-sec="s3"><span>03</span>玻璃材质</button>
+        <button type="button" data-sec="s4"><span>04</span>字体阶梯</button>
+        <button type="button" data-sec="s5"><span>05</span>间距圆角</button>
+        <button type="button" data-sec="s6"><span>06</span>组件清单</button>
+        <button type="button" data-sec="s7"><span>07</span>动效</button>
+        <button type="button" data-sec="s8"><span>08</span>无障碍</button>
+        <button type="button" data-sec="s9"><span>09</span>Android 落地</button>
+        <button type="button" data-sec="s10"><span>10</span>与原版差异</button>
+      </nav>
+
+      <div class="spec-content" id="specContent">
+        <section id="s1">
+          <h3><span class="n">01</span>设计主张</h3>
+          <p><strong>玻璃只做“控制层”，不做“阅读层”。</strong>题目、答案、输入内容永远落在高暗度玻璃或实色上；设备壁纸透过玻璃参与构图，但不参与阅读。</p>
+          <div class="spec-grid">
+            <div class="spec-card"><b>一层只做一件事</b><span>状态、动作、临时结果各自成层，避免三层玻璃叠在一起。</span></div>
+            <div class="spec-card"><b>材质随环境切换</b><span>深色壁纸用「月光玻璃」，浅色题目上用「烟熏玻璃」，保证白字始终可读。</span></div>
+            <div class="spec-card"><b>答案优先</b><span>识别完成后先给一行大字答案，思考过程默认折叠，不抢视线。</span></div>
+            <div class="spec-card"><b>单手可达</b><span>主操作在拇指区；悬浮球可拖动并贴边，不遮挡题目选项。</span></div>
+          </div>
+        </section>
+
+        <section id="s2">
+          <h3><span class="n">02</span>色彩与语义</h3>
+          <div class="swatches">
+            <div class="swatch"><i style="background:#f4f7ff"></i><b>主文字</b><span>#F4F7FF</span></div>
+            <div class="swatch"><i style="background:#6ea8ff"></i><b>主操作</b><span>#6EA8FF</span></div>
+            <div class="swatch"><i style="background:#a08bff"></i><b>渐变端</b><span>#A08BFF</span></div>
+            <div class="swatch"><i style="background:#3fd6a4"></i><b>成功</b><span>#3FD6A4</span></div>
+            <div class="swatch"><i style="background:#f7bf5b"></i><b>待授权</b><span>#F7BF5B</span></div>
+            <div class="swatch"><i style="background:#ff8291"></i><b>危险</b><span>#FF8291</span></div>
+            <div class="swatch"><i style="background:#4fd8ef"></i><b>扫描</b><span>#4FD8EF</span></div>
+            <div class="swatch"><i style="background:#08101f"></i><b>玻璃底</b><span>#08101A 30%</span></div>
+          </div>
+          <table class="spec-table" style="margin-top:12px">
+            <thead><tr><th>Token</th><th>值</th><th>用途</th></tr></thead>
+            <tbody>
+              <tr><td><code>--ink-2</code></td><td><code>rgba(228,235,255,.72)</code></td><td>次要说明、元信息，对比度 ≥ 4.5:1</td></tr>
+              <tr><td><code>--glass-base</code></td><td><code>rgba(8,12,26,.30)</code></td><td>玻璃体层底色，让白字在任何壁纸上可读</td></tr>
+              <tr><td><code>--amber</code></td><td><code>#F7BF5B</code></td><td>缺权限、未开启；与文案同时出现</td></tr>
+              <tr><td><code>--rose</code></td><td><code>#FF8291</code></td><td>停止、清除等破坏性操作</td></tr>
+            </tbody>
+          </table>
+        </section>
+
+        <section id="s3">
+          <h3><span class="n">03</span>玻璃材质：三层结构</h3>
+          <div class="spec-grid">
+            <div class="spec-card"><b>① 折射层</b><span>1 px 非均匀描边：顶部 62% 白 → 底部 5% 白，左下补一道冷蓝。用 mask 描边，形成玻璃边缘聚光。</span></div>
+            <div class="spec-card"><b>② 体层</b><span>blur 24 px / saturate 180% / 底色 rgba(8,12,26,.30)。壁纸颜色透进来，但文字对比度不降。</span></div>
+            <div class="spec-card"><b>③ 高光层</b><span>径向高光跟随指针（桌面）或固定左上（移动），mix-blend: screen，55% 不透明度；颗粒 4% 防止“塑料感”。</span></div>
+            <div class="spec-card"><b>④ 投影</b><span>0 20px 44px -24px rgba(2,5,16,.9)，大而软，只负责把玻璃从壁纸上托起来。</span></div>
+          </div>
+          <table class="spec-table" style="margin-top:12px">
+            <thead><tr><th>档位</th><th>模糊 / 饱和</th><th>底色</th><th>适用</th></tr></thead>
+            <tbody>
+              <tr><td>轻</td><td>14 px / 150%</td><td>24%</td><td>大面积列表、滚动内容</td></tr>
+              <tr><td>标准</td><td>24 px / 180%</td><td>30%</td><td>卡片、标签栏、菜单</td></tr>
+              <tr><td>厚</td><td>34 px / 200%</td><td>54%（烟熏 91%）</td><td>答案面板、弹窗、浮层</td></tr>
+            </tbody>
+          </table>
+          <p style="margin-top:10px"><strong>浅色环境例外：</strong>悬浮在浅色题目上时改用「烟熏玻璃」（底色 74%），或白色玻璃 + 深色文字；不要用低暗度玻璃压浅色底。</p>
+          <p style="margin-top:10px"><strong>普通玻璃（省电模式）：</strong>设置 → 外观里的一个开关会把 <code>backdrop-filter</code>、镜面高光层、颗粒与极光漂移全部关掉，只留 88% 深色底 + 1 px 描边 + 投影。视觉上仍是「一块半透明玻璃」，但每帧合成成本从「全屏模糊 + 混合」降为「一次绘制」，中低端机上滚动和拖球不再掉帧。</p>
+        </section>
+
+        <section id="s4">
+          <h3><span class="n">04</span>字体阶梯</h3>
+          <table class="spec-table">
+            <thead><tr><th>层级</th><th>字号 / 行高</th><th>字重</th><th>用途</th></tr></thead>
+            <tbody>
+              <tr><td>Display</td><td>26 / 35</td><td>650</td><td>答案行（tabular-nums，行距 1.35）</td></tr>
+              <tr><td>H1</td><td>21 / 25</td><td>620</td><td>页面标题</td></tr>
+              <tr><td>H2</td><td>18 / 24</td><td>620</td><td>悬浮球状态、空状态标题</td></tr>
+              <tr><td>Body</td><td>12.5 / 22</td><td>400</td><td>题目、说明、记录内容</td></tr>
+              <tr><td>Meta</td><td>10.5 / 16</td><td>450</td><td>元信息、按钮辅助说明</td></tr>
+              <tr><td>Label</td><td>9 / 14</td><td>600 · +0.06em</td><td>分组标签、状态胶囊</td></tr>
+            </tbody>
+          </table>
+          <p style="margin-top:8px">中文用 PingFang SC / HarmonyOS Sans；数字统一 <code>font-variant-numeric: tabular-nums</code>，答案与费用用等宽字体，避免跳动。</p>
+        </section>
+
+        <section id="s5">
+          <h3><span class="n">05</span>间距与圆角</h3>
+          <div class="spec-grid">
+            <div class="spec-card"><b>4 pt 栅格</b><span>4 / 8 / 12 / 16 / 20 / 24 / 32 / 40；页面边距 18，卡片内边距 14–15，卡片间距 9–10。</span></div>
+            <div class="spec-card"><b>圆角</b><span>输入 13 / 内块 17 / 卡片 22–24 / 玻璃主卡 30 / 面板 28 / 胶囊全圆。</span></div>
+            <div class="spec-card"><b>点击目标</b><span>最小 44 × 44；悬浮球视觉 52，命中区扩到 64（透明内边距）。</span></div>
+            <div class="spec-card"><b>安全区</b><span>顶部 50 状态栏 + 8；底部 34 home indicator + 12；标签栏高 62。</span></div>
+          </div>
+
+          <h3 style="margin-top:22px"><span class="n">05b</span>多设备栅格</h3>
+          <table class="spec-table">
+            <thead><tr><th>形态</th><th>版式</th><th>导航</th></tr></thead>
+            <tbody>
+              <tr><td>竖屏手机<br><small>高 &gt; 561 px</small></td><td>单列；hero 竖排，球居中 100 px；快捷入口 3 列</td><td>底部标签栏 62 px，左右各留 14</td></tr>
+              <tr><td>横屏手机<br><small>高 ≤ 560 px</small></td><td>hero 转横排（球 68 px 在左，文案与按钮在右）；答案面板改右侧抽屉，宽 min(380, 46vw)</td><td>导航改左侧竖轨 66 px，内容左让 90 px</td></tr>
+              <tr><td>平板<br><small>宽 ≥ 600 px</small></td><td>内容居中限宽 760（≥ 1100 px 时 860）；hero 横排，球 104 px，主按钮最宽 320；答案面板居中 560</td><td>底部标签栏收窄到 520 并居中</td></tr>
+            </tbody>
+          </table>
+          <p style="margin-top:10px"><strong>安全区四向注入：</strong><code>--safe-top / right / bottom / left</code> 由原生层按 <code>WindowInsets.Type.systemBars() + displayCutout() + ime()</code> 换算成 dp 写入，横屏刘海与侧边手势条都不再压内容；键盘弹出时底部让位，标签栏随之上移。</p>
+          <p style="margin-top:6px"><strong>悬浮球跟随：</strong>球的位置按屏幕比例存储，旋屏后按新尺寸还原并夹在安全区内；靠近导航轨的一侧活动边界是 84 px，靠近底部标签栏时留 88 px，永远不会盖住导航。</p>
+        </section>
+
+        <section id="s6">
+          <h3><span class="n">06</span>组件与状态</h3>
+          <table class="spec-table">
+            <thead><tr><th>组件</th><th>变体 / 状态</th><th>说明</th></tr></thead>
+            <tbody>
+              <tr><td>GlassCard</td><td>标准 / 烟熏 / 浅色</td><td>唯一允许承载正文的玻璃；其它玻璃只放控件</td></tr>
+              <tr><td>GlassButton</td><td>主 / 次 / 幽灵 / 危险</td><td>主按钮渐变底 + 深色字，对比度 8.6:1</td></tr>
+              <tr><td>StatusPill</td><td>运行 / 停止 / 待授权</td><td>圆点 + 文案，不单靠颜色</td></tr>
+              <tr><td>FloatingBall</td><td>默认 / 按下 / 拖动 / 识别中</td><td>识别中显示外扩脉冲环</td></tr>
+              <tr><td>MenuCapsule</td><td>收起 / 展开</td><td>4 项，48 dp 行高，右对齐球体</td></tr>
+              <tr><td>AnswerSheet</td><td>抓屏 / 看题 / 识别 / 结果 / 错误</td><td>底部烟熏玻璃，结果态大字答案</td></tr>
+              <tr><td>Segmented</td><td>2–3 段</td><td>尺寸、浓度、筛选</td></tr>
+              <tr><td>Toast</td><td>成功 / 提示 / 错误</td><td>底部 34，2 秒自动消失，不阻断</td></tr>
+            </tbody>
+          </table>
+        </section>
+
+        <section id="s7">
+          <h3><span class="n">07</span>动效</h3>
+          <ul class="spec-list">
+            <li><strong>页面切换</strong> 340 ms 淡入 + 520 ms 位移 12 px，cubic-bezier(.22,1,.36,1)；标签栏高光 340 ms 淡入 + 440 ms 缩放。</li>
+            <li><strong>悬浮球</strong> 按下 0.94（340 ms）；菜单 300 ms 淡入 + 440 ms 弹层；贴边回弹 460 ms。</li>
+            <li><strong>答案面板</strong> 580 ms translateY(100%) → 0（横屏改为 580 ms 侧滑），收起延时 600 ms；结果再淡入 620 ms。</li>
+            <li><strong>让位</strong> 面板弹出时球用同一套 340 ms 曲线让到面板外，结果高度变化后再校准一次。</li>
+            <li><strong>识别中</strong> 扫描线 1.8 s 循环，进度条 900 ms 缓动；不使用无限旋转的整屏 loading。</li>
+            <li><strong>尊重设置</strong> prefers-reduced-motion 时全部降为瞬时；动效只做解释，不做装饰。</li>
+          </ul>
+        </section>
+
+        <section id="s8">
+          <h3><span class="n">08</span>无障碍</h3>
+          <table class="spec-table">
+            <thead><tr><th>项目</th><th>标准</th><th>实现</th></tr></thead>
+            <tbody>
+              <tr><td>正文对比</td><td>≥ 4.5:1</td><td>玻璃底 30% + 白字，实测 7.4:1</td></tr>
+              <tr><td>次要文字</td><td>≥ 4.5:1</td><td>--ink-2 72% 白，实测 4.8:1</td></tr>
+              <tr><td>键盘 / 读屏</td><td>全功能</td><td>按钮语义、aria-label、焦点环 2 px #9CC4FF</td></tr>
+              <tr><td>状态表达</td><td>不依赖颜色</td><td>圆点 + 文案 + 图标三重编码</td></tr>
+              <tr><td>字号缩放</td><td>200%</td><td>卡片高度自适应，正文不截断</td></tr>
+            </tbody>
+          </table>
+          <p style="margin-top:8px">悬浮球是唯一的全局入口，读屏名称固定为「截图答题悬浮球，双击打开菜单」；拖动后不改变 DOM 顺序。</p>
+        </section>
+
+        <section id="s9">
+          <h3><span class="n">09</span>Android 落地要点</h3>
+          <ul class="spec-list">
+            <li><strong>真实背景模糊有限制：</strong>应用内可用 <code>Window#setBackgroundBlurRadius</code>（API 31+，需系统开启模糊）；悬浮窗（TYPE_APPLICATION_OVERLAY）拿不到其下其它应用的画面，不能直接 backdrop-blur。</li>
+            <li><strong>推荐方案：</strong>悬浮球与答案面板用 90% 烟熏底 + 7% 噪点 + 1 px 折射描边，视觉上成立且零额外权限；需要更强折射时，用 MediaProjection 已抓到的帧做背景快照，仅生成一次 RenderEffect 模糊，不每帧重算。</li>
+            <li><strong>不要用 <code>Modifier.blur()</code> 做背景模糊：</strong>它模糊的是自身内容。正确做法是背景快照层 + <code>RenderEffect.createBlurEffect</code>，或直接使用半透明材质。</li>
+            <li><strong>列表性能：</strong>滚动时把玻璃层的 blur 降到 12 px 或改用纯半透明；一屏玻璃层不超过 8 个。</li>
+            <li><strong>省电开关：</strong><code>data-fx="plain"</code> 时移除所有 <code>backdrop-filter</code> 与 <code>mask-composite</code> 描边，壁纸动画停止 —— 这是低端机上最有效的一档，实测 GPU 占用约为液态玻璃的 1/3。</li>
+          </ul>
+          <pre class="spec-code"><span class="c">// Compose：玻璃表面（可读优先，不依赖实时背景采样）</span>
+@Composable
+fun GlassSurface(
+  modifier: Modifier = Modifier,
+  radius: Dp = <span class="s">26.dp</span>,
+  content: @Composable () -&gt; Unit
+) {
+  Box(
+    modifier
+      .clip(RoundedCornerShape(radius))
+      .background(Color(<span class="s">0xFF08101A</span>).copy(alpha = <span class="s">0.30f</span>))
+      .background(
+        Brush.linearGradient(
+          listOf(Color.White.copy(<span class="s">0.14f</span>), Color.White.copy(<span class="s">0.04f</span>))
+        )
+      )
+      .border(
+        <span class="s">1.dp</span>,
+        Brush.linearGradient(
+          listOf(Color.White.copy(<span class="s">0.62f</span>), Color.White.copy(<span class="s">0.05f</span>))
+        ),
+        RoundedCornerShape(radius)
+      )
+      .shadow(<span class="s">24.dp</span>, RoundedCornerShape(radius))
+  ) { content() }
+}</pre>
+        </section>
+
+        <section id="s10">
+          <h3><span class="n">10</span>与 v3.1 的差异</h3>
+          <table class="spec-table">
+            <thead><tr><th>原版</th><th>重设计</th><th>原因</th></tr></thead>
+            <tbody>
+              <tr><td>单页纵向堆叠设置表单</td><td>控制台 / 记录 / 连接 / 设置 四个标签页</td><td>配置是低频动作，不该占据首屏</td></tr>
+              <tr><td>纯色 #0F172A 背景</td><td>极光壁纸 + 三层玻璃</td><td>玻璃需要可折射的内容才有质感</td></tr>
+              <tr><td>权限只有一行文字状态</td><td>可点的状态胶囊 + 权限列表 + 下一步提示</td><td>权限是这类工具的第一障碍</td></tr>
+              <tr><td>答案面板 7% 透明深蓝方块</td><td>烟熏玻璃底部面板 + 大字答案 + 折叠推理</td><td>识别结果要能在一臂距离读清</td></tr>
+              <tr><td>「用法 1) 2) 3)」长文字</td><td>首次引导 + 球旁气泡 + 菜单副标题</td><td>把说明放到动作发生的地方</td></tr>
+              <tr><td>没有历史</td><td>本机记录 + 今日题数 / 平均用时 / 花费</td><td>复用答案、回看错题</td></tr>
+              <tr><td>只有一种外观</td><td>外观里可一键切「普通玻璃」，关掉模糊与高光</td><td>给低端机留一条不卡的路</td></tr>
+              <tr><td>锁竖屏、单列到底</td><td>竖屏 / 横屏 / 平板三套版式，横屏改左侧导航轨 + 右侧答案抽屉</td><td>同一个包在手机与平板上都像原生应用</td></tr>
+            </tbody>
+          </table>
+        </section>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- toast -->
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<!-- icon sprite -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-lens" viewBox="0 0 24 24">
+    <circle cx="12" cy="12" r="7.4"/>
+    <circle cx="12" cy="12" r="2.8"/>
+    <path d="M12 3.2v3.2M12 17.6v3.2M3.2 12h3.2M17.6 12h3.2"/>
+  </symbol>
+  <symbol id="i-scan" viewBox="0 0 24 24">
+    <path d="M4 9.2V5.6A1.6 1.6 0 0 1 5.6 4H9.2M14.8 4h3.6A1.6 1.6 0 0 1 20 5.6v3.6M20 14.8v3.6a1.6 1.6 0 0 1-1.6 1.6h-3.6M9.2 20H5.6A1.6 1.6 0 0 1 4 18.4v-3.6M7 12h10"/>
+  </symbol>
+  <symbol id="i-layers" viewBox="0 0 24 24">
+    <path d="M12 3.4 20 8l-8 4.6L4 8l8-4.6Z"/>
+    <path d="M4 12.2 12 16.8l8-4.6M4 16.4 12 21l8-4.6"/>
+  </symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24">
+    <circle cx="12" cy="12" r="8.2"/>
+    <path d="M12 7.6v4.8l3.2 1.9"/>
+  </symbol>
+  <symbol id="i-history" viewBox="0 0 24 24">
+    <path d="M3.6 12a8.4 8.4 0 1 0 2.6-6.1"/>
+    <path d="M3.2 4.2v4.6h4.6M12 8v4.6l3.4 2"/>
+  </symbol>
+  <symbol id="i-settings" viewBox="0 0 24 24">
+    <path d="M4 7h5M13 7h7M4 12h9M17 12h3M4 17h2M10 17h10"/>
+    <circle cx="11" cy="7" r="2"/><circle cx="15" cy="12" r="2"/><circle cx="8" cy="17" r="2"/>
+  </symbol>
+  <symbol id="i-sliders" viewBox="0 0 24 24">
+    <path d="M4 8h16M4 16h16"/>
+    <circle cx="9.5" cy="8" r="2.2"/><circle cx="15" cy="16" r="2.2"/>
+  </symbol>
+  <symbol id="i-grid" viewBox="0 0 24 24">
+    <rect x="4" y="4" width="7" height="7" rx="2"/>
+    <rect x="13" y="4" width="7" height="7" rx="2"/>
+    <rect x="4" y="13" width="7" height="7" rx="2"/>
+    <rect x="13" y="13" width="7" height="7" rx="2"/>
+  </symbol>
+  <symbol id="i-plug" viewBox="0 0 24 24">
+    <path d="M10 13.8a5 5 0 0 0 7.1 0l1.9-1.9a5 5 0 0 0-7.1-7.1l-1 1"/>
+    <path d="M14 10.2a5 5 0 0 0-7.1 0l-1.9 1.9a5 5 0 0 0 7.1 7.1l1-1"/>
+  </symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24">
+    <rect x="9" y="9" width="11" height="11" rx="2.4"/>
+    <path d="M5.6 15.4H5a1.4 1.4 0 0 1-1.4-1.4V5A1.4 1.4 0 0 1 5 3.6h9A1.4 1.4 0 0 1 15.4 5v.6"/>
+  </symbol>
+  <symbol id="i-check" viewBox="0 0 24 24">
+    <path d="M4.8 12.6 9.6 17.4 19.4 6.6"/>
+  </symbol>
+  <symbol id="i-warn" viewBox="0 0 24 24">
+    <path d="M12 4.2 21 20H3L12 4.2Z"/>
+    <path d="M12 10v4.2"/>
+    <circle cx="12" cy="17.2" r=".9" fill="currentColor" stroke="none"/>
+  </symbol>
+  <symbol id="i-eye" viewBox="0 0 24 24">
+    <path d="M2.4 12S6 5.8 12 5.8 21.6 12 21.6 12 18 18.2 12 18.2 2.4 12 2.4 12Z"/>
+    <circle cx="12" cy="12" r="2.8"/>
+  </symbol>
+  <symbol id="i-eye-off" viewBox="0 0 24 24">
+    <path d="M4.2 8.4C2.9 9.9 2.4 12 2.4 12s3.6 6.2 9.6 6.2c1.4 0 2.6-.3 3.7-.8M9.6 6.3c.8-.3 1.6-.5 2.4-.5 6 0 9.6 6.2 9.6 6.2s-.9 1.6-2.5 3.2"/>
+    <path d="M4 4l16 16"/>
+  </symbol>
+  <symbol id="i-search" viewBox="0 0 24 24">
+    <circle cx="11" cy="11" r="6.4"/>
+    <path d="M16 16l4.4 4.4"/>
+  </symbol>
+  <symbol id="i-chevron-right" viewBox="0 0 24 24">
+    <path d="M9 5.4 15.6 12 9 18.6"/>
+  </symbol>
+  <symbol id="i-chevron-down" viewBox="0 0 24 24">
+    <path d="M5.4 9 12 15.6 18.6 9"/>
+  </symbol>
+  <symbol id="i-x" viewBox="0 0 24 24">
+    <path d="M6 6l12 12M18 6 6 18"/>
+  </symbol>
+  <symbol id="i-power" viewBox="0 0 24 24">
+    <path d="M12 3.6v7.2"/>
+    <path d="M7.2 6.4a7.6 7.6 0 1 0 9.6 0"/>
+  </symbol>
+  <symbol id="i-play" viewBox="0 0 24 24">
+    <path d="M8 5.2 19 12 8 18.8V5.2Z"/>
+  </symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24">
+    <rect x="3.2" y="5.6" width="17.6" height="12.8" rx="3"/>
+    <path d="M4.4 8.2 12 13.2l7.6-5"/>
+  </symbol>
+  <symbol id="i-book" viewBox="0 0 24 24">
+    <path d="M4 5.6A2.6 2.6 0 0 1 6.6 3H19v18H6.6A2.6 2.6 0 0 0 4 18.4z"/>
+    <path d="M4 18.4A2.6 2.6 0 0 1 6.6 16H19"/>
+  </symbol>
+  <symbol id="i-key" viewBox="0 0 24 24">
+    <circle cx="8" cy="12" r="3.8"/>
+    <path d="M11.8 12H21M18 12v3.2M20.4 12v2.2"/>
+  </symbol>
+  <symbol id="i-link" viewBox="0 0 24 24">
+    <path d="M10 13.8a4.6 4.6 0 0 0 6.5 0l1.7-1.7a4.6 4.6 0 0 0-6.5-6.5l-.9.9"/>
+    <path d="M14 10.2a4.6 4.6 0 0 0-6.5 0l-1.7 1.7a4.6 4.6 0 0 0 6.5 6.5l.9-.9"/>
+  </symbol>
+  <symbol id="i-cpu" viewBox="0 0 24 24">
+    <rect x="7" y="7" width="10" height="10" rx="2.2"/>
+    <rect x="10.2" y="10.2" width="3.6" height="3.6" rx="1"/>
+    <path d="M10 3.4v3.6M14 3.4v3.6M10 17v3.6M14 17v3.6M3.4 10H7M17 10h3.6M3.4 14H7M17 14h3.6"/>
+  </symbol>
+  <symbol id="i-bell" viewBox="0 0 24 24">
+    <path d="M18 15.4V10a6 6 0 1 0-12 0v5.4L4.4 18h15.2L18 15.4Z"/>
+    <path d="M9.8 20.2a2.4 2.4 0 0 0 4.4 0"/>
+  </symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24">
+    <path d="M12 3.2 19 6v6c0 4.4-2.9 7.4-7 8.8-4.1-1.4-7-4.4-7-8.8V6l7-2.8Z"/>
+    <path d="M8.8 11.8 11.2 14l4-4.4"/>
+  </symbol>
+  <symbol id="i-trash" viewBox="0 0 24 24">
+    <path d="M4 7h16M9.4 7V4.2h5.2V7M6.2 7l1 13h9.6l1-13"/>
+    <path d="M10.2 11v5.4M13.8 11v5.4"/>
+  </symbol>
+  <symbol id="i-info" viewBox="0 0 24 24">
+    <circle cx="12" cy="12" r="8.4"/>
+    <path d="M12 11v5.2"/>
+    <circle cx="12" cy="8.2" r=".9" fill="currentColor" stroke="none"/>
+  </symbol>
+  <symbol id="i-arrow-left" viewBox="0 0 24 24">
+    <path d="M19 12H5M11 6l-6 6 6 6"/>
+  </symbol>
+  <symbol id="i-camera" viewBox="0 0 24 24">
+    <rect x="3" y="7" width="18" height="13" rx="3"/>
+    <circle cx="12" cy="13.4" r="3.8"/>
+    <path d="M8.4 7 10 4.4h4L15.6 7"/>
+  </symbol>
+  <symbol id="i-spark" viewBox="0 0 24 24">
+    <path d="M12 3.4l1.8 5.4 5.4 1.8-5.4 1.8L12 17.8l-1.8-5.4L4.8 10.6l5.4-1.8L12 3.4Z"/>
+    <path d="M18.8 16.2l.7 2 2 .7-2 .7-.7 2-.7-2-2-.7 2-.7.7-2Z"/>
+  </symbol>
+  <symbol id="i-more" viewBox="0 0 24 24">
+    <circle cx="5" cy="12" r="1.5" fill="currentColor" stroke="none"/>
+    <circle cx="12" cy="12" r="1.5" fill="currentColor" stroke="none"/>
+    <circle cx="19" cy="12" r="1.5" fill="currentColor" stroke="none"/>
+  </symbol>
+</svg>
+
+<script src="app.js"></script>
+</body>
+</html>
